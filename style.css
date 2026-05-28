@@ -687,15 +687,46 @@ footer {
 }
 
 @media screen and (max-width: 1024px) {
-    .about-grid, .product-showcase {
+    .about-grid {
         grid-template-columns: 1fr;
-        gap: 60px;
+        gap: 40px;
+    }
+    .product-showcase {
+        flex-direction: column !important;
+        gap: 40px;
+        padding: 40px 30px;
+    }
+    .product-showcase:nth-of-type(even) {
+        flex-direction: column !important;
+    }
+    .product-info {
+        width: 100%;
+    }
+    .product-mockup {
+        width: 100%;
+        justify-content: center;
+    }
+    .product-mockup img {
+        max-width: 100%;
+        height: auto;
     }
     .ceo-message {
         flex-direction: column;
         text-align: center;
         gap: 30px;
-        padding: 40px;
+        padding: 40px 24px;
+    }
+    .ceo-photo {
+        width: 260px;
+        height: auto;
+        aspect-ratio: 3/4;
+        margin: 0 auto;
+    }
+    .ceo-text blockquote {
+        border-left: none;
+        border-top: 5px solid var(--primary-blue);
+        padding-left: 0;
+        padding-top: 20px;
     }
     .footer-grid {
         grid-template-columns: 1fr;
@@ -707,48 +738,250 @@ footer {
 }
 
 @media screen and (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    
+    /* Header & Nav */
+    header {
+        border-bottom: 1px solid rgba(0, 86, 179, 0.15);
+    }
+    .nav-container {
+        height: 75px;
+        padding: 0 16px;
+    }
+    .logo img {
+        height: 55px;
+    }
     .mobile-menu-btn {
         display: block;
+        padding: 8px;
     }
     .nav-links {
         position: fixed;
-        top: 80px;
+        top: 75px;
         left: -100%;
         width: 100%;
-        height: calc(100vh - 80px);
+        height: calc(100vh - 75px);
         background-color: var(--white);
         flex-direction: column;
-        align-items: center;
-        padding-top: 40px;
+        align-items: stretch;
+        padding: 20px 24px;
+        gap: 10px;
+        overflow-y: auto;
         transition: left 0.3s ease;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     }
     .nav-links.active {
         left: 0;
     }
+    .nav-links > li {
+        width: 100%;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .nav-links a {
+        display: block;
+        padding: 14px 0;
+        font-size: 1.1rem;
+        width: 100%;
+    }
+    .nav-links a::after {
+        display: none;
+    }
+    
+    /* Mobile Dropdown */
+    .dropdown:hover .dropdown-content {
+        display: none;
+    }
+    .dropdown-content {
+        display: block;
+        visibility: visible;
+        opacity: 1;
+        position: static;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        background-color: #f8fafc;
+        padding: 5px 0 15px 15px;
+        margin-top: -5px;
+        border-radius: 8px;
+        width: 100%;
+    }
+    .dropdown-content a {
+        padding: 10px 15px !important;
+        font-size: 0.95rem !important;
+        color: var(--text-muted) !important;
+    }
+    .dropdown-content a:hover {
+        padding-left: 20px !important;
+        background-color: transparent;
+    }
+    .dropdown-content::before {
+        display: none;
+    }
+
+    /* Sections & Typography */
     .section-title {
         font-size: 2rem;
     }
+    .section-subtitle {
+        font-size: 1rem;
+        margin-bottom: 2.5rem;
+    }
+    .about, .organization, .services, .products {
+        padding: 60px 0;
+    }
+
+    /* Hero Slider */
+    .hero-slider {
+        margin-top: 75px;
+        height: 70vh;
+        min-height: 480px;
+    }
     .slide-content h1 {
-        font-size: 2.5rem;
+        font-size: 2rem;
+        line-height: 1.35;
+        margin-bottom: 16px;
     }
-    .product-showcase {
-        padding: 40px 20px;
+    .slide-content p {
+        font-size: 0.95rem;
+        line-height: 1.5;
     }
-    .mockup-box {
-        transform: none;
+    .slider-controls {
+        bottom: 20px;
+    }
+
+    /* About CEO */
+    .about-grid {
+        margin-bottom: 40px;
+    }
+    .about-text h3 {
+        font-size: 1.8rem;
+        line-height: 1.35;
+    }
+    .ceo-text h4 {
+        font-size: 1.6rem;
+    }
+    .ceo-text blockquote {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        line-height: 1.5;
+    }
+    .ceo-text p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    /* Organization Chart */
+    .org-chart {
+        margin-top: 20px;
     }
     .org-level::before, .org-level.multi::after, .org-level-item::before {
-        display: none; /* 모바일에서는 조직도 선 숨김 */
+        display: none !important; 
     }
-    .org-level {
-        flex-direction: column;
+    .org-chart-row {
+        flex-direction: column !important;
+        gap: 15px !important;
+        padding-top: 0 !important;
+    }
+    .org-chart-row > div {
+        width: 100% !important;
+        padding: 0 !important;
+        margin-top: 15px;
+        position: relative;
+    }
+    .org-chart-row > div::before {
+        content: '';
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        width: 2px;
+        height: 15px;
+        background-color: var(--primary-blue);
+        transform: translateX(-50%);
+    }
+    .org-chart-row .horizontal-line, .org-chart-row .vertical-line, .vertical-line-ceo {
+        display: none !important;
+    }
+    .ceo-row {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 15px !important;
+        width: 100%;
+    }
+    .ceo-row .org-node {
+        width: 100%;
+        max-width: 320px;
+    }
+    .audit-wrapper {
+        position: static !important;
+        transform: none !important;
+        margin-top: 10px !important;
+        justify-content: center !important;
+        width: 100%;
+    }
+    .audit-wrapper .org-node {
+        width: 100%;
+        max-width: 200px;
+    }
+    .audit-line {
+        display: none !important;
+    }
+    .org-node div[style*="display: flex"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 6px !important;
+        padding: 12px 8px !important;
+    }
+    .org-node div[style*="display: flex"] span {
+        font-size: 0.85rem !important;
+        padding: 8px 4px !important;
+        margin: 0 !important;
+    }
+
+    /* Services */
+    .service-grid {
+        grid-template-columns: 1fr;
         gap: 20px;
-        padding-top: 20px;
     }
-    .org-level-item {
-        width: 100%;
+    .service-card {
+        padding: 30px 20px;
     }
-    .org-node {
-        width: 100%;
+    .service-icon {
+        margin-bottom: 16px;
+    }
+    .service-card h4 {
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+    }
+    .service-card p {
+        font-size: 0.95rem;
+    }
+
+    /* Product Showcase */
+    .product-showcase h3 {
+        font-size: 1.8rem;
+        margin-bottom: 16px;
+    }
+    .product-showcase p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+    .product-features li {
+        font-size: 0.95rem;
+        padding-left: 28px;
+    }
+    .product-features li::before {
+        width: 20px;
+        height: 20px;
+        font-size: 0.8rem;
+    }
+
+    /* Footer */
+    footer {
+        padding: 40px 0 20px;
+    }
+    .footer-info p {
+        font-size: 0.95rem;
     }
 }
